@@ -1,0 +1,14 @@
+import pyshark
+
+
+cap = pyshark.LiveCapture(interface="Wi-Fi")
+
+print("Capturing 5 packets...")
+cap.sniff(packet_count=5)
+
+for packet in cap:
+    print(packet)
+    
+print("Capture complete.")
+
+
